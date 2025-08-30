@@ -1,0 +1,31 @@
+#This YAML setup is enabling Google login in a Spring Boot app using Spring Security + OAuth2 + OpenID
+
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: 1044253014211-ric1aldscm7apfulcu0ugbrpbiu8u50o.apps.googleusercontent.com #The unique identifier you get from Google cloud console when you register your app
+            client-secret: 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 #The secret key issued by Google
+            scope : #Defines level of access requested
+              - openid #Required for OpenID Connect(OIDC) login
+              - profile #Grants access to user's profile info
+              - email #Grants access to users email
+        provider:
+          google:
+            #endpoint where the user is redirected to google's login page
+            authorization-uri: https://accounts.google.com/o/oauth2/v2/auth
+            #After successful login, Google exchanges the authorization code for an access token
+            token-uri: https://oauth2.googleapis.com/token
+            #With the token, Spring security fetches user details(email, name)
+            user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
+
+
+#Flow
+#1.User clicks "Login with Google".
+#2.Spring security redirects to Google's authorization-uri.
+#3.User logs in -> Google sends back an authorization code.
+#4.Spring exchanges code at token-uri -> gets access token.
+#5.Spring fetches user profile from user-info-uri.
+#6.User is authenticated in your Spring Boot app.
